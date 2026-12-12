@@ -11,11 +11,13 @@ Validation (46 held-out cases, final pipeline): Dice WT / TC / ET = 0.915 / 0.94
 | `predict.py` | standalone inference: raw cases in, label maps out |
 | `weights/weights.pt` | final weights (EMA state dict, ~45 MB) |
 | `weights/postproc.json` | post-processing settings tuned on our validation split |
+| `eval_val.py` | recomputes per-case validation scores from the weights (see below) |
 | `notebooks/pipeline.ipynb` | full pipeline: preprocessing, training, validation, post-processing tuning, test prediction |
 | `logs/config.json` | hyperparameters and seed |
 | `logs/final_val.json` | final validation Dice |
 | `logs/train_log.csv`, `logs/session_*.json`, `logs/split.json` | per-epoch log with timestamps, session durations, train/val split |
-| `report/report.pdf` | technical report |
+| `logs/per_case_val.csv` | per-case validation Dice, HD95 and lesion counts (output of `eval_val.py`) |
+| `report/report.pdf`, `report/report.md` | technical report (PDF, and the text submitted as the Kaggle Writeup) |
 | `requirements.txt` | Python dependencies |
 
 Test predictions (`predictions.zip`, 115 masks) live in the attached Kaggle Dataset, not in this repo.
@@ -44,6 +46,13 @@ To zip for submission (masks at the top level, no subfolders):
 ```bash
 cd preds && zip ../predictions.zip *.nii.gz
 ```
+
+## Reproduce the validation scores
+```bash
+python eval_val.py --train_dir /path/to/competition/train --split logs/split.json \
+    --weights weights/weights.pt --post weights/postproc.json --out per_case_val.csv
+```
+Takes about 8 min on a T4. Expected means: Dice WT/TC/ET 0.915 / 0.943 / 0.919, HD95 5.70 / 3.46 / 2.53 mm.
 
 ## Reproduce training
 1. Create a Kaggle notebook, accelerator **GPU T4 x1**, and attach the competition data.
