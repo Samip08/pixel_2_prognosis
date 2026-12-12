@@ -1,0 +1,24 @@
+{
+ "seed": 42,
+ "patch": 128,
+ "batch": 2,
+ "lr": 0.0005,
+ "wd": 1e-05,
+ "budget_h": 4,
+ "epoch_iters": 250,
+ "val_every": 2000,
+ "warmup": 300,
+ "widths": [
+  24,
+  48,
+  96,
+  192,
+  320
+ ],
+ "ema_decay": 0.999,
+ "optimizer": "AdamW",
+ "loss": "BCE + region Dice (1,1,2) + deep supervision (1,.5,.25), nearest targets",
+ "sampling": "2/3 foreground; half uniform over lesions, half by size",
+ "smoke": false,
+ "gpu": "Tesla T4"
+}

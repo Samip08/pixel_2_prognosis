@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# never commit competition data
+*.nii
+*.nii.gz
+data/
+preds/
+predictions/
+predictions.zip
